@@ -13,6 +13,9 @@
 
   perSystem =
     { pkgs, system, ... }:
+    let
+      unstable = import inputs.unstable { inherit system; };
+    in
     {
       packages.default = self.packages.${system}.emacsrc;
 
@@ -22,7 +25,8 @@
 
       packages.emacs = pkgs.callPackage ./emacs-and-packages.nix {
         inherit inputs system;
-        emacs = pkgs.emacs-pgtk;
+        emacs = unstable.emacs31-pgtk;
+        emacsPackagesFor = unstable.emacsPackagesFor;
       };
 
       checks.emacsrc = import ../test {
