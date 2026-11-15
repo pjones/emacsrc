@@ -7,14 +7,18 @@
 (require 'eglot)
 (require 'typst-ts-mode)
 
+(declare-function pjones:eglot-format-on-save "./eglot-conf.el")
+
 (defun pjones:typst-mode-hook ()
   "Set up `typst-ts-mode'."
   (auto-fill-mode -1)
   (visual-line-mode)
-  (visual-wrap-prefix-mode)
-  (eglot-ensure))
+  (eglot-ensure)
+  (if (fboundp 'pjones:prog-mode-hook) (pjones:prog-mode-hook))
+  (add-hook 'before-save-hook #'pjones:eglot-format-on-save nil t))
 
 (custom-set-variables
+ '(typst-ts-indent-offset 2)
  '(typst-ts-lsp-download-path "/dev/null")
  '(typst-ts-electric-return nil))
 

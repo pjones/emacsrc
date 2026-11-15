@@ -13,6 +13,11 @@
 (declare-function cape-file "cape")
 (declare-function cape-keyword "cape")
 
+(defun pjones:eglot-format-on-save ()
+  "Hook function to format the current buffer with `eglot'."
+  (when (eglot-managed-p)
+    (eglot-format-buffer)))
+
 (defun pjones:eglot-managed-mode-hook nil
   "Hook function for `eglot-managed-mode-hook'."
   ;; I don't want this (too noisy):
