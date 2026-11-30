@@ -142,7 +142,7 @@ Returns a new vterm buffer that has not been displayed."
     (if (and (not new) (buffer-live-p buffer-name))
         (pop-to-buffer buffer-name)
       (with-current-buffer (vterm--internal init name)
-        (when no-mode-line (setq-local mode-line-format nil))
+        (when no-mode-line (mode-line-invisible-mode 1))
         (current-buffer)))))
 
 (defun pjones:vterm-display-frame (buffer)
