@@ -124,7 +124,6 @@ FUNC."
 (declare-function resize-window "resize-window")
 (declare-function rg "rg")
 (declare-function rg-project "rg")
-(declare-function rotate-layout "rotate")
 (declare-function winner-undo "winner")
 (declare-function winum-select-window-0-or-10 "winum")
 (declare-function winum-select-window-1 "winum")
@@ -254,7 +253,6 @@ FUNC."
  (kbd "C-x w o") #'delete-other-windows
  (kbd "C-x w p") #'pjones:window-to-frame
  (kbd "C-x w R") #'resize-window
- (kbd "C-x w r") #'rotate-layout
  (kbd "C-x w s") #'ace-swap-window
  (kbd "C-x w S") #'window-toggle-side-windows
  (kbd "C-x w u") #'winner-undo
