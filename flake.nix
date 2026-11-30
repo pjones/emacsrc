@@ -3,8 +3,7 @@
     nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     flake-parts.url = "github:hercules-ci/flake-parts";
 
-    # Pending: home-manager.url = "github:nix-community/home-manager/release-26.11";
-    home-manager.url = "github:nix-community/home-manager/master";
+    home-manager.url = "github:nix-community/home-manager/release-26.11";
     home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
     cdsync = {
