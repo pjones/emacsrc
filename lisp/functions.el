@@ -25,7 +25,7 @@
   "Display and select BUFFER for a server client."
   (let* ((not-popup-p (lambda (frame) (not (pjones:frame-popup-p frame))))
          (actions (list :frame-predicate not-popup-p)))
-    (if-let ((window (display-buffer-use-some-frame buffer actions)))
+    (if-let* ((window (display-buffer-use-some-frame buffer actions)))
         (progn
           (select-frame-set-input-focus (window-frame window))
           (select-window window))

@@ -177,7 +177,7 @@ BACKEND is a symbol indicating the current publishing back-end."
             (let* ((source-node (org-roam-backlink-source-node backlink))
                    (source-file (org-roam-node-file source-node))
                    (properties (org-roam-backlink-properties backlink))
-                   (outline (when-let ((outline (plist-get properties :outline)))
+                   (outline (when-let* ((outline (plist-get properties :outline)))
                               (when (> (length outline) 1)
                                 (mapconcat #'org-link-display-format outline " > "))))
                    (reference (format "%s [[id:%s][%s]]\n%s\n\n"

@@ -133,7 +133,7 @@ will be selected, otherwise a dark theme will be selected."
                                (plist-get base attr)
                                default)))))
     (dolist (face faces)
-      (when-let ((spec (custom-face-attributes-get face nil)))
+      (when-let* ((spec (custom-face-attributes-get face nil)))
         (custom-set-faces
          `(,face ((t (:background ,(funcall or-base spec :background 'unspecified)
                       :foreground ,(funcall or-base spec :foreground 'unspecified)

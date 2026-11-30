@@ -114,7 +114,7 @@ image."
   (let (files directories)
     (goto-char (point-min))
     (while (= 0 (forward-line))
-      (when-let (name (dired-get-filename t t))
+      (when-let* ((name (dired-get-filename t t)))
         (cond
          ((file-directory-p name)
           (push (cons name (point-marker)) directories))
@@ -131,7 +131,7 @@ the hierarchy then move to the previous line.
 ARG is the number of lines to jump."
   (interactive "p")
   (require 'dired-subtree)
-  (if-let (ov (dired-subtree--get-ov))
+  (if-let* ((ov (dired-subtree--get-ov)))
       (dired-subtree-up arg)
     (dired-subtree-previous-sibling arg)))
 

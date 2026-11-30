@@ -944,13 +944,13 @@ If no attachment directory can be derived, return nil."
 (defun pjones:org-promote-demote (promote)
   "Promote or demote the current heading or item.
 PROMOTE should be non-nil to promote, or nil to demote."
-  (when-let ((fun (cond
-                   ((org-at-heading-p)
-                    (if promote #'org-promote-subtree
-                      #'org-demote-subtree))
-                   ((org-at-item-p)
-                    (if promote #'org-outdent-item-tree
-                      #'org-indent-item-tree)))))
+  (when-let* ((fun (cond
+                    ((org-at-heading-p)
+                     (if promote #'org-promote-subtree
+                       #'org-demote-subtree))
+                    ((org-at-item-p)
+                     (if promote #'org-outdent-item-tree
+                       #'org-indent-item-tree)))))
     (call-interactively fun)))
 
 (defun pjones:org-promote nil
@@ -1187,9 +1187,9 @@ If EDIT is non-nil then edit the resulting trigger with
   (let ((pos (point)))
     (goto-char (point-min))
     (while (re-search-forward org-link-any-re nil t)
-      (when-let ((link (save-excursion
-                         (goto-char (match-beginning 0))
-                         (org-element-link-parser))))
+      (when-let* ((link (save-excursion
+                          (goto-char (match-beginning 0))
+                          (org-element-link-parser))))
         (pcase (org-element-property :type link)
           ("file"
            (unless (file-exists-p (org-element-property :path link))
@@ -1205,11 +1205,11 @@ If EDIT is non-nil then edit the resulting trigger with
 Only works with BACKEND is \='beamer.
 
 Called from `org-export-before-processing-functions'."
-  (when-let (((eq backend 'beamer))
-             (keywords '(("beamer_class_options"    . "latex_class_options")
-                         ("beamer_options"          . "options")
-                         ("beamer_exclude_tags"     . "exclude_tags")
-                         ("beamer_export_file_name" . "export_file_name"))))
+  (when-let* (((eq backend 'beamer))
+              (keywords '(("beamer_class_options"    . "latex_class_options")
+                          ("beamer_options"          . "options")
+                          ("beamer_exclude_tags"     . "exclude_tags")
+                          ("beamer_export_file_name" . "export_file_name"))))
     (pjones:org-translate-keywords keywords)))
 
 (defun pjones:org-translate-keywords (keywords)

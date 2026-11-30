@@ -132,8 +132,8 @@ Expects ORIG to be `meow-insert-exit'."
 
 (defun pjones:meow-maybe-restore-mark ()
   "Maybe restore a previously active mark."
-  (when-let ((beg (car pjones:meow-mark-active-at-exit))
-             (end (cdr pjones:meow-mark-active-at-exit)))
+  (when-let* ((beg (car pjones:meow-mark-active-at-exit))
+              (end (cdr pjones:meow-mark-active-at-exit)))
     (goto-char beg)
     (set-mark end)
     (meow--make-selection '(select . transient) end beg))

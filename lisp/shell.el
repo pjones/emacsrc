@@ -98,7 +98,7 @@ called."
 If SUCCESS is non-nil, and a function, call it if the process
 exits successfully."
   (require 'comint)
-  (when-let ((old-proc (get-buffer-process buffer)))
+  (when-let* ((old-proc (get-buffer-process buffer)))
     (kill-process old-proc))
   (let* ((proc-cmd (if (listp command) command
                      (list shell-file-name shell-command-switch command)))
@@ -154,7 +154,7 @@ NODE should be the name of an input node, or nil to use the root node."
   "Return a string based on NAME that includes the current project name."
   (require 'project)
   (concat "*"
-          (if-let ((proj (project-current nil)))
+          (if-let* ((proj (project-current nil)))
               (project-name proj)
             (file-name-nondirectory
              (directory-file-name default-directory)))
