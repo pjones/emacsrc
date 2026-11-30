@@ -190,17 +190,6 @@ Declared here to avoid compiler warnings.")
                article-strip-trailing-space)
              t)
 
-;;; Faces:
-(defvar gnus-face-1 font-lock-builtin-face)
-(defvar gnus-face-2 font-lock-constant-face)
-(defvar gnus-face-3 font-lock-function-name-face)
-(defvar gnus-face-4 font-lock-keyword-face)
-(defvar gnus-face-5 font-lock-negation-char-face)
-(defvar gnus-face-6 font-lock-string-face)
-(defvar gnus-face-7 font-lock-type-face)
-(defvar gnus-face-8 font-lock-variable-name-face)
-(defvar gnus-face-9 font-lock-comment-face)
-
 ;;; Functions
 (defun pjones:gnus-format-date (header)
   "Format dates for the Gnus header HEADER."
