@@ -12,7 +12,7 @@ let
   # need to be in the user's PATH.
   neededTools = [
   ]
-  ++ lib.optionals stdenvNoCC.isLinux [
+  ++ lib.optionals stdenvNoCC.hostPlatform.isLinux [
     netcat # For bin/e
   ];
 in
