@@ -46,6 +46,7 @@
  '(mouse-yank-at-point t)
  '(prefix-help-command #'embark-prefix-help-command)
  '(prettify-symbols-unprettify-at-point 'right-edge)
+ '(ring-bell-function 'flash-face-bell-function)
  '(save-interprogram-paste-before-kill t)
  '(save-place-file (concat user-emacs-directory "places"))
  '(scroll-error-top-bottom t)
