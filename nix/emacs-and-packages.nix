@@ -220,7 +220,6 @@ emacsWithOverrides.emacsWithPackages (
     ruby-end # Automatic insertion of end blocks for Ruby
     rust-mode # A major-mode for editing Rust source code
     scad-mode # A major mode for editing OpenSCAD code
-    treesit-auto # Automatic installation, usage, and fallback for tree-sitter major modes
     treesit-grammars-all # For use with tree-sitter
     typescript-mode # Major mode for editing typescript
     typst-ts-mode # Typst tree sitter major mode for Emacs

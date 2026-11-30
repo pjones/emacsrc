@@ -21,7 +21,7 @@
   "The directory where I keep mode-specific configuration files.")
 
 (defvar pjones:mode-aliases
-  '((cc-mode c-ts-mode c++-ts-mode)
+  '((cc-mode c-mode c-ts-mode c++-mode c++-ts-mode)
     (jupyter jupyter-repl)
     (lua-mode lua-ts-mode)
     (nix-mode nix-ts-mode)
@@ -77,11 +77,6 @@ even when the names don't match exactly.  For example, loading
   (use-package pdf-tools
     :magic ("%PDF" . pdf-view-mode)
     :config (pdf-tools-install :no-query))
-
-  ;; Seems to only work this way:
-  (use-package treesit-auto
-    :config
-    (global-treesit-auto-mode))
 
   ;; Libraries used throughout my Emacs session:
   (require 'saveplace)                    ; Saves your location in files

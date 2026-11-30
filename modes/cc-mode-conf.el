@@ -8,8 +8,8 @@
 (require 'eglot)
 (require 'elec-pair)
 (require 'reformatter)
+(require 'treesit)
 
-(declare-function c-ts-mode--indent-styles "c-ts-mode")
 (declare-function indent-bars-mode "indent-bars")
 
 (reformatter-define cc-format
@@ -63,17 +63,8 @@ ARGS are passed on to the original function ORIG."
   (advice-add 'electric-pair-syntax-info
               :around #'pjones:cc-electric-pair-syntax-info))
 
-(defun pjones:c-ts-mode-indent-style ()
-  "Return indentation rules for `c-ts-mode'."
-  ;; NOTE: Use `treesit-explore-mode' to help figure these out.
-  (let ((bsd (alist-get 'bsd (c-ts-mode--indent-styles 'cpp))))
-    `(((n-p-gp nil nil "namespace_definition")
-       grand-parent 0) ; No namespace indenting
-      ,@bsd))) ; Inherit from BSD style
-
 (custom-set-variables
- '(c-default-style "bsd")
- '(c-ts-mode-indent-style #'pjones:c-ts-mode-indent-style))
+ '(c-ts-mode-indent-style 'bsd))
 
 (let ((offset 2))
   (setopt c-basic-offset offset
@@ -82,6 +73,15 @@ ARGS are passed on to the original function ORIG."
 
 (defun pjones:c-mode-hook ()
   "Set up C-like modes."
+  ;; Fix indentation:
+  ;;
+  ;; NOTE: The matcher and anchor from below are provided by
+  ;; `treesit-simple-indent-presets'.  Node names can be found using
+  ;; `treesit-explore-mode'.
+  (add-to-list
+   'treesit-simple-indent-override-rules
+   '(cpp ((n-p-gp nil nil "namespace_definition") column-0 0)))
+
   (cc-format-on-save-mode)
   (eglot-ensure))
 
