@@ -93,14 +93,12 @@ FUNC."
 (declare-function org-store-link "ol")
 (declare-function pass "pass")
 (declare-function pjones:agenda "./interactive")
-(declare-function pjones:exchange-point-and-mark "./interactive")
 (declare-function pjones:frame-toggle-alpha "./interactive")
 (declare-function pjones:indent-or-complete "./completion")
 (declare-function pjones:jump-to-marker "./interactive")
 (declare-function pjones:kill-directory-name "./interactive")
 (declare-function pjones:kill-file-name "./interactive")
 (declare-function pjones:kill-line "./interactive")
-(declare-function pjones:kill-region-or-backward-kill-word "./interactive")
 (declare-function pjones:maybe-save-buffers-kill-terminal "./interactive")
 (declare-function pjones:meow-insert-select "meow")
 (declare-function pjones:meow-sort "../modes/meow-conf")
@@ -110,7 +108,6 @@ FUNC."
 (declare-function pjones:password-goto "./interactive")
 (declare-function pjones:pwgen "./interactive")
 (declare-function pjones:rectangle-number-lines "./interactive")
-(declare-function pjones:set-register-buffer "./interactive")
 (declare-function pjones:sort-lines "./interactive")
 (declare-function pjones:start-http "./interactive")
 (declare-function pjones:start-term "./interactive")
@@ -258,7 +255,7 @@ FUNC."
  (kbd "C-x w u") #'winner-undo
 
  ;; Additional register commands:
- (kbd "C-x r B") #'pjones:set-register-buffer
+ (kbd "C-x r B") #'buffer-to-register
  (kbd "C-x r r") #'consult-register-load
  (kbd "C-x r /") #'consult-register-load
  (kbd "C-x r s") #'consult-register-store
@@ -327,7 +324,6 @@ FUNC."
  [remap apropos-command] #'consult-apropos
  [remap bookmark-jump] #'consult-bookmark
  [remap copy-to-register] #'consult-register-store
- [remap exchange-point-and-mark] #'pjones:exchange-point-and-mark
  [remap find-file] #'find-file-at-point
  [remap goto-line] #'avy-goto-line
  [remap imenu] #'consult-imenu
@@ -335,7 +331,6 @@ FUNC."
  [remap insert-register] #'consult-register-load
  [remap isearch-forward-symbol-at-point] #'isearch-forward-thing-at-point
  [remap kill-line] #'pjones:kill-line
- [remap kill-region] #'pjones:kill-region-or-backward-kill-word
  [remap list-buffers] #'ibuffer
  [remap move-beginning-of-line] #'pjones:move-beginning-of-line
  [remap open-line] #'pjones:open-line-above

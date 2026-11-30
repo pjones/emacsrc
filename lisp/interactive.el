@@ -51,30 +51,6 @@ the beginning of the line.  Passes ARG to `move-beginning-of-line'."
     (when (= start (point))
       (move-beginning-of-line arg))))
 
-(defun pjones:kill-region-or-backward-kill-word (arg)
-  "Replacement for `kill-region' to kill ARG preceding words.
-If there is a region with \\[transient-mark-mode] active, it will
-be removed and placed in the kill ring in a similar manner to
-`kill-region'.  If there isn't a region, the word before point
-will be killed."
-  (interactive "p")
-  (require 'subword)
-  (let ((forward
-         (if (and (boundp 'subword-mode)
-                  (or subword-mode global-subword-mode))
-             'subword-forward
-           'forward-word)))
-    (if (use-region-p)
-        (if (= 0 arg) (puni-kill-active-region)
-          (kill-region (region-beginning) (region-end)))
-      (if puni-mode
-          (dotimes (_ arg)
-            (puni-soft-delete-by-move #'backward-word nil nil 'kill
-                                      'delete-one))
-        (kill-region (point) (progn
-                               (funcall forward (- arg))
-                               (point)))))))
-
 (defun pjones:kill-line (arg)
   "Kill from point to the end of the line.
 If point is at the end of a line, kill the entire line.  ARG is
@@ -262,11 +238,6 @@ absolute path name."
   (interactive "p")
   (find-file (pjones:next-file (- count))))
 
-(defun pjones:set-register-buffer (register)
-  "Store the current buffer name in REGISTER."
-  (interactive (list (register-read-with-preview "Buffer to register: ")))
-  (set-register register (cons 'buffer (buffer-name))))
-
 (defun pjones:sort-lines (beg end)
   "Sort the region from BEG to END."
   (interactive "r")
@@ -283,16 +254,6 @@ absolute path name."
         (beginning-of-line)
         (setq end (point))))
     (sort-lines nil beg end)))
-
-(defun pjones:exchange-point-and-mark (&optional arg)
-  "Exchange point and mark without alerting region state.
-If the region is active, keep it active.  If the region is
-inactive, keep it inactive.  When ARG is non-nil, negate this
-behavior."
-  (interactive "P")
-  (exchange-point-and-mark
-   (if (region-active-p) arg
-     (not arg))))
 
 (defvar-local pjones:jump-marker nil
   "A marker that points at the last jump point.")
