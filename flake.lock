@@ -215,11 +215,11 @@
         "nixpkgs": "nixpkgs"
       },
       "locked": {
-        "lastModified": 1793979487,
-        "narHash": "sha256-BhcbU2NMa9Sqb++e56/j1ntur97hdpBRHvw/PhN31Gk=",
+        "lastModified": 1796054457,
+        "narHash": "sha256-njNJiXqr7VnoHEEa73giBumj5BPNcfgo2BJoLtonEkc=",
         "owner": "pjones",
         "repo": "nextflow.nix",
-        "rev": "53571526235b7195817eb21bc4762e8aaa3e2a1b",
+        "rev": "6dfef5892d79203ebc5467566fc9f9e9c507e17c",
         "type": "github"
       },
       "original": {
@@ -436,6 +436,7 @@
         "org-grader": "org-grader",
         "org-inline-image-mode": "org-inline-image-mode",
         "ox-ipynb": "ox-ipynb",
+        "typst-ts-mode": "typst-ts-mode",
         "xref-project-history": "xref-project-history"
       }
     },
@@ -471,6 +472,20 @@
         "ref": "nightly",
         "repo": "rust-analyzer",
         "type": "github"
+      }
+    },
+    "typst-ts-mode": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1794127401,
+        "narHash": "sha256-hRx2gs5DZtqnLrmIC/sJPzG2sc/TJvXQWbOBzYs7GUg=",
+        "rev": "5fc2e73e0391903272509452d5c12e3104face99",
+        "type": "tarball",
+        "url": "https://codeberg.org/api/v1/repos/meow_king/typst-ts-mode/archive/5fc2e73e0391903272509452d5c12e3104face99.tar.gz"
+      },
+      "original": {
+        "type": "tarball",
+        "url": "https://codeberg.org/meow_king/typst-ts-mode/archive/develop.tar.gz"
       }
     },
     "xref-project-history": {

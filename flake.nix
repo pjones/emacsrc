@@ -39,6 +39,11 @@
       flake = false;
     };
 
+    typst-ts-mode = {
+      url = "https://codeberg.org/meow_king/typst-ts-mode/archive/develop.tar.gz";
+      flake = false;
+    };
+
     xref-project-history = {
       url = "git+https://codeberg.org/imarko/xref-project-history";
       flake = false;

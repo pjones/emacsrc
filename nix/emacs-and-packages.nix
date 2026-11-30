@@ -96,6 +96,13 @@ let
         src = inputs.xref-project-history;
       };
 
+      # [2026-11-30]: Fix for https://codeberg.org/meow_king/typst-ts-mode/issues/103
+      typst-ts-mode = emacs.pkgs.melpaBuild {
+        inherit version;
+        pname = "typst-ts-mode";
+        src = inputs.typst-ts-mode;
+      };
+
       treesit-grammars-all = super.treesit-grammars.with-grammars (
         gs:
         builtins.attrValues gs
