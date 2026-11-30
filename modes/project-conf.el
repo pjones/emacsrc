@@ -19,7 +19,7 @@ Ensures that the buffer name doesn't change so it can be found again."
          (default-project-vterm-name (project-prefixed-buffer-name "vterm"))
          (vterm-buffer (get-buffer default-project-vterm-name)))
     (if (and vterm-buffer (not current-prefix-arg))
-        (pop-to-buffer vterm-buffer (bound-and-true-p display-comint-buffer-action))
+        (pop-to-buffer vterm-buffer)
       (with-current-buffer (pjones:vterm-frame)
         ;; Keep my vterm code from overriding the new buffer name:
         (setq-local vterm-buffer-name-string nil)
