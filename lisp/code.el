@@ -10,7 +10,6 @@
 (declare-function dumb-jump-xref-activate "dumb-jump")
 (declare-function indium-connect-to-chrome "indium")
 (declare-function indium-run-node "indium")
-(declare-function pjones:delete-whitespace-mode "./whitespace.el")
 (declare-function pjones:project-name "./functions")
 (declare-function project-root "project")
 (declare-function puni-mode "puni")
@@ -68,7 +67,7 @@
 
   (auto-fill-mode)
   (flymake-mode)
-  (pjones:delete-whitespace-mode)
+  (delete-trailing-whitespace-mode)
   (puni-mode)
   (save-place-mode)
   (yas-minor-mode)

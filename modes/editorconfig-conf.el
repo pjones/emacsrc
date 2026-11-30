@@ -7,6 +7,6 @@
 (require 'editorconfig)
 
 (custom-set-variables
- '(editorconfig-trim-whitespaces-mode 'pjones:delete-whitespace-mode))
+ '(editorconfig-trim-whitespaces-mode 'delete-trailing-whitespace-mode))
 
 ;;; editorconfig-conf.el ends here

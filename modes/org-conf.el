@@ -41,7 +41,6 @@
 (declare-function org-modern-mode "org-modern")
 (declare-function org-roam-dailies-goto-date "org-roam")
 (declare-function org-tree-slide-mode "org-tree-slide")
-(declare-function pjones:delete-whitespace-mode "../lisp/whitespace.el")
 (declare-function pjones:ensure-blank-lines "../lisp/interactive")
 (declare-function pjones:open-line-above "../lisp/interactive")
 (declare-function pjones:random-json-entry "../lisp/functions")
@@ -1392,7 +1391,7 @@ For example, expand `org-mode' macros.  TEXT and BACKEND are provided by
     ;; if they are removed in Emacs they will cause a sync conflict or
     ;; just come back on their own.  So, don't delete them.
     (setq-local delete-trailing-lines nil)
-    (pjones:delete-whitespace-mode)
+    (delete-trailing-whitespace-mode)
 
     ;; Modes to turn off:
     (puni-mode -1)                      ; Puni doesn't work here
