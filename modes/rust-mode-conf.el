@@ -8,7 +8,8 @@
 (require 'rust-mode)
 
 (custom-set-variables
- '(rust-format-on-save nil))
+ '(rust-format-on-save nil)
+ '(rust-ts-mode-fontify-number-suffix-as-type t))
 
 (reformatter-define rust-format
   :program "rustfmt"
