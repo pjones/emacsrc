@@ -64,7 +64,8 @@ ARGS are passed on to the original function ORIG."
               :around #'pjones:cc-electric-pair-syntax-info))
 
 (custom-set-variables
- '(c-ts-mode-indent-style 'bsd))
+ '(c-ts-mode-indent-style 'bsd)
+ '(c-ts-mode-enable-doxygen t))
 
 (let ((offset 2))
   (setopt c-basic-offset offset
