@@ -50,8 +50,8 @@ When PROMPT is non-nil always prompt for the compile command."
      (magit-project-status "Magit" ?m)
      (pjones:project-vterm "Shell" ?s)
      (project-dired "Dired" ?d)
-     (project-find-dir "Find Dir" ?D)
      (project-find-file "File" ?f)
+     (project-root-find-file "Find File" ?F)
      (project-shell-command "Run" ?!))))
 
 (let ((map project-prefix-map))
@@ -59,6 +59,8 @@ When PROMPT is non-nil always prompt for the compile command."
   (keymap-set map "c" #'pjones:project-compile)
   (keymap-set map "d" #'project-dired)
   (keymap-set map "D" #'project-find-dir)
+  (keymap-set map "f" #'project-find-file)
+  (keymap-set map "F" #'project-root-find-file)
   (keymap-set map "m" #'magit-project-status)
   (keymap-set map "M" #'magit-file-dispatch)
   (keymap-set map "P" #'pjones:project-switch-project)
