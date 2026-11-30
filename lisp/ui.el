@@ -38,6 +38,8 @@
  '(initial-scratch-message nil)
  '(kill-buffer-delete-auto-save-files t)
  '(mark-even-if-inactive t)
+ '(mode-line-collapse-minor-modes '(not eglot-mode flymake-mode mu4e-modeline-mode))
+ '(mode-line-modes-delimiters nil)
  '(mouse-autoselect-window nil)
  '(mouse-yank-at-point t)
  '(prefix-help-command #'embark-prefix-help-command)
